@@ -55,6 +55,9 @@ fun AppNavigation() {
                 userDao = userDao,
                 onComplete = {
                     navController.popBackStack()
+                },
+                alreadyHaveAccount = {
+                    navController.navigate("login")
                 }
             )
         }

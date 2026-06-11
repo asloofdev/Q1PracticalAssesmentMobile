@@ -100,7 +100,7 @@ fun LoginScreen(
 
                     if (user != null) {
                         errorMessage = ""
-                        onLoginSuccess(user.email)
+                        onLoginSuccess(user.name)
 
                     } else {
                         errorMessage = "Invalid email or password"

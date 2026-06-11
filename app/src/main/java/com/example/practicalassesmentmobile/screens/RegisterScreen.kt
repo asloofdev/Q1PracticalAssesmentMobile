@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,7 +29,8 @@ import com.example.practicalassesmentmobile.data.User
 @Composable
 fun RegisterScreen(
     userDao: UserDao,
-    onComplete: () -> Unit
+    onComplete: () -> Unit,
+    alreadyHaveAccount: () -> Unit
 ) {
 
     var name by remember { mutableStateOf("") }
@@ -108,6 +110,17 @@ fun RegisterScreen(
             )
         ) {
             Text("Register")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+
+        TextButton(
+            onClick = alreadyHaveAccount
+        ) {
+            Text(text = "Already Have an Account",
+                color=Color(0xFF24a0ed),
+            )
         }
     }
 }
