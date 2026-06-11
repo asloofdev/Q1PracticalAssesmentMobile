@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun LoginScreen(
     userDao: UserDao,
-    onLoginSuccess: () -> Unit,
+    onLoginSuccess: (String) -> Unit,
     onRegisterClick: () -> Unit
 ) {
 
@@ -100,7 +100,7 @@ fun LoginScreen(
 
                     if (user != null) {
                         errorMessage = ""
-                        onLoginSuccess()
+                        onLoginSuccess(user.email)
 
                     } else {
                         errorMessage = "Invalid email or password"
